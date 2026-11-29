@@ -1,11 +1,10 @@
 <script setup>
+const emit = defineEmits(['create-subject']);
 
 defineProps({
     message: String,
     buttonText: String
 });
-
-const emit = defineEmits(['create']);
 
 </script>
 
@@ -15,7 +14,7 @@ const emit = defineEmits(['create']);
 
         <p class="empty-text">{{ message }}</p>
 
-        <button @click="emit('create')">
+        <button @click="emit('create-subject')" class="create-subject-btn">
             + {{ buttonText }}
         </button>
 
