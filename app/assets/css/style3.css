@@ -114,7 +114,7 @@
     margin: 0;
 }
 
-.create-subject-btn {
+.subject-btn {
     padding: 12px 18px;
     background-color: var(--button-bg);
     color: white;
@@ -123,7 +123,7 @@
     cursor: pointer;
     transition: 0.5s all ease;
 }
-.create-subject-btn:hover {
+.subject-btn:hover {
     background-color: var(--white-text);
     color: var(--button-bg);
 }
@@ -509,4 +509,70 @@
 .subject-cancel-btn:hover {
     background-color: var(--white-text);
     color: var(--line-color);
+}
+.dashboard-subjects {
+    width: 100%;
+    margin-top: 15px;
+}
+.subjects-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 35px;
+}
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+.subject-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--background-2);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 170px;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: 0.5s all ease;
+}
+.subject-card:hover {
+    border: 2px solid var(--line-color);
+    transform: scale(1.05);
+}
+.subject-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.subject-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--line-color);
+    color: var(--white-text);
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 5px;
+    background: none;
+    transition: 0.5s all ease;
+}
+.subject-action-btn:hover {
+    background-color: var(--line-color);
+}
+.subject-card p {
+    color: var(--white-text);
+}
+@media (max-width: 900px) {
+    .subjects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
 }

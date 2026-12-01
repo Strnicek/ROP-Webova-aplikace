@@ -1,11 +1,19 @@
 <script setup>
 import { ref } from 'vue';
 
-const emit = defineEmits(['close']);
+const emit = defineEmits(['close', 'save']);
 
 const subjectName = ref('');
 
 function saveSubject() {
+    const name = subjectName.value.trim();
+
+    if (!name) {
+        return;
+    }
+
+    emit('save', name);
+    emit('close');
 
 }
 </script>

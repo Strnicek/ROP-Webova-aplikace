@@ -14,7 +14,7 @@ defineProps({
 
         <p class="empty-text">{{ message }}</p>
 
-        <button @click="emit('create-subject')" class="create-subject-btn">
+        <button @click="emit('create-subject')" class="subject-btn">
             + {{ buttonText }}
         </button>
 
