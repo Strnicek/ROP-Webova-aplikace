@@ -5,7 +5,7 @@ const emit = defineEmits(['close', 'save']);
 
 const name = ref('');
 const content = ref('');
-const active = ref('');
+const active = ref('text');
 
 function saveNote() {
 
@@ -15,14 +15,14 @@ function saveNote() {
 <template>
     <article class="noteAdd-window" @click.self="emit('close')">
         <div class="noteAdd-inside">
-            <section>
+            <section class="title-flex">
                 <h2 class="note-title"> Přidat nové zápisky </h2>
                 <p class="note-subtitle"> Nahrajte své studijní materiály, nebo je zapište ručně.</p>
             </section>
 
             <section class="note-mode-btns">
-                <button type="button" :class="{active: active === 'text'}" @click="activeTab = 'text'"> Textový zápis </button>
-                <button type="button" :class="{active: active === 'photo'}" @click="activeTab = 'photo'"> Fotografie </button>
+                <button type="button" :class="{active: active === 'text'}" @click="active = 'text'"> Textový zápis </button>
+                <button type="button" :class="{active: active === 'photo'}" @click="active = 'photo'"> Fotografie </button>
             </section>
 
             <form @submit.prevent="saveNote" class="noteAdd-form">
@@ -48,14 +48,14 @@ function saveNote() {
                     </textarea>
                 </div>
 
-                <div v-else>
+                <div v-else class="input-photo">
                     <label> Přetáhněte sem obrázek, nebo klikněte pro výběr souboru </label>
                     <input id="photo-note" type="file" accept="image/*s">
                 </div>
 
-                <div>
-                    <button type="submit"> Uložit </button>
-                    <button type="button" @click="emit('close')"> Zrušit </button>
+                <div class="noteAdd-btns">
+                    <button type="submit" class="note-submit-btn"> Uložit </button>
+                    <button type="button" @click="emit('close')" class="note-cancel-btn"> Zrušit </button>
                 </div>
             </form>
 
