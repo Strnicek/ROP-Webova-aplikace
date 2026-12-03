@@ -131,16 +131,16 @@ async function updateSubjectName(data) {
                 </div>
 
                 <div class="subjects-grid">
-                    <div v-for="subject in subjects" :key="subject.id" class="subject-card">
+                    <div v-for="subject in subjects" :key="subject.id" class="subject-card" @click="navigateTo(`/subjects/${subject.id}`)">
 
                         <div class="subject-actions">
-                            <button type="button" class="subject-action-btn" title="Upravit předmět" @click="editSubject(subject)" >
+                            <button type="button" class="subject-action-btn" title="Upravit předmět" @click.stop="editSubject(subject)" >
                                 <svg width="19" height="18" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M7.05 18L9.05 16H19V18H7.05ZM2 16H3.425L13.2 6.225L11.775 4.8L2 14.575V16ZM0 18V13.75L13.2 0.575C13.3833 0.391667 13.6 0.25 13.85 0.15C14.1 0.05 14.3583 0 14.625 0C14.8917 0 15.1458 0.0541667 15.3875 0.1625C15.6292 0.270833 15.85 0.416667 16.05 0.6L17.425 2C17.6083 2.2 17.75 2.42083 17.85 2.6625C17.95 2.90417 18 3.15 18 3.4C18 3.66667 17.9542 3.92083 17.8625 4.1625C17.7708 4.40417 17.625 4.625 17.425 4.825L4.25 18H0ZM12.475 5.525L11.775 4.8L13.2 6.225L12.475 5.525Z" fill="#E3E3E3"/>
                                 </svg>
                             </button>
 
-                            <button type="button" class="subject-action-btn" title="Smazat předmět" @click="deleteSubject(subject)">
+                            <button type="button" class="subject-action-btn" title="Smazat předmět" @click.stop="deleteSubject(subject)">
                                 <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M3 18C2.45 18 1.97917 17.8042 1.5875 17.4125C1.19583 17.0208 1 16.55 1 16V3H0V1H5V0H11V1H16V3H15V16C15 16.55 14.8042 17.0208 14.4125 17.4125C14.0208 17.8042 13.55 18 13 18H3ZM13 3H3V16H13V3ZM5 14H7V5H5V14ZM9 14H11V5H9V14Z" fill="#E3E3E3"/>
                                 </svg>
