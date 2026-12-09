@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import NoteTextEditor from './NoteTextEditor.vue';
 
 const emit = defineEmits(['close', 'save']);
 
@@ -43,9 +44,7 @@ function saveNote() {
 
                 <div v-if="active === 'text'" class="input-flex">
                     <label for="note-content"> Obsah zápisků: </label>
-                    <textarea v-model="content" id="note-content" placeholder="Sem napiště nebo vložte vaše zápisky" rows="7">
-
-                    </textarea>
+                    <NoteTextEditor v-model="content" />
                 </div>
 
                 <div v-else class="input-photo">
