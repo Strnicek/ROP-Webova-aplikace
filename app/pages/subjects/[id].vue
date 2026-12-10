@@ -8,11 +8,17 @@ definePageMeta({
 });
 
 const route = useRoute();
-const subjectId = route.params.id;
+const subjectId = Number(route.params.id);
 
 const subjectName = 'Matematika';
 
 const show = ref(false);
+
+function onNoteSaved(note) {
+    console.log('Uložený zápisek:', note);
+
+    show.value = false;
+}
 
 </script>
 <template>
@@ -34,6 +40,9 @@ const show = ref(false);
 
     <CreateMaterialPopup
     v-if="show"
+    :subject-id="subjectId"
+    :subject-name="subjectName"
     @close="show = false"
+    @save="onNoteSaved"
     />
 </template>
