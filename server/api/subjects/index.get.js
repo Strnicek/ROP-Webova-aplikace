@@ -3,7 +3,7 @@ import { getUserFromSession } from '../../utils/auth';
 
 export default defineEventHandler(async (event) => {
 
-    const user = getUserFromSession(event);
+    const user = await getUserFromSession(event);
 
     if(!user) {
         throw createError({
