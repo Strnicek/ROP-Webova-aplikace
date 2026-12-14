@@ -52,7 +52,7 @@ async function saveNote() {
         <div class="noteUpdate-popup">
             <section class="title-flex">
                 <h2> Upravit zápisek </h2>
-                <p> Upravte název nebo obsah svého zápisku. </p>
+                <p class="noteUpdate-subtitle"> Upravte název nebo obsah svého zápisku. </p>
             </section>
 
             <form @submit.prevent="saveNote" class="noteUpdate-form">

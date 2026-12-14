@@ -985,7 +985,7 @@
     background-color: rgba(0, 0, 0, 0.7);
 }
 .noteUpdate-popup {
-    width: 650px;
+    width: 500px;
     max-width: 100%;
     max-height: 90vh;
     overflow-y: auto;
@@ -995,4 +995,14 @@
     border: 1px solid var(--line-color);
     border-radius: 15px;
     color: var(--white-text);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.noteUpdate-subtitle {
+    font-size: 13px;
+}
+.noteUpdate-btns {
+    display: flex;
+    gap: 50px;
 }
