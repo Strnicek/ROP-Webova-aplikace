@@ -1,10 +1,10 @@
 <script setup>
 import { ref, onMounted } from 'vue';
-import DashboardPageSidebar from '~/components/DashboardPageSidebar.vue';
-import DashboardPageHeader from '~/components/DashboardPageHeader.vue';
-import DashboardPageEmpty from '~/components/DashboardPageEmpty.vue';
-import CreateSubjectPopup from '~/components/CreateSubjectPopup.vue';
-import EditSubjectPopup from '~/components/EditSubjectPopup.vue';
+import DashboardPageSidebar from '~/components/dashboard/DashboardPageSidebar.vue';
+import DashboardPageHeader from '~/components/dashboard/DashboardPageHeader.vue';
+import DashboardPageEmpty from '~/components/dashboard/DashboardPageEmpty.vue';
+import CreateSubjectPopup from '~/components/subjects/CreateSubjectPopup.vue';
+import EditSubjectPopup from '~/components/subjects/EditSubjectPopup.vue';
 
 definePageMeta ({
     middleware: 'auth'

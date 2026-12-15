@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import SettingsPopup from './SettingsPopup.vue';
 
 const user = useState('auth-user');
 const showSettings = ref(false);
@@ -34,7 +35,9 @@ async function logout() {
             </svg>
         </div>
 
-        <p class="sidebar-nav-headline">Jméno</p>
+        <p class="sidebar-nav-headline">
+            {{user?.name || user?.username || 'Uživatel'}}
+        </p>
 
     </div>
 

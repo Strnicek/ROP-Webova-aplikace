@@ -1,7 +1,7 @@
 <script setup>
-import DashboardPageSidebar from '~/components/DashboardPageSidebar.vue';
-import DashboardPageHeader from '~/components/DashboardPageHeader.vue';
-import DashboardStatisticsCards from '~/components/DashboardPageStats.vue';
+import DashboardPageSidebar from '~/components/dashboard/DashboardPageSidebar.vue';
+import DashboardPageHeader from '~/components/dashboard/DashboardPageHeader.vue';
+import DashboardStatisticsCards from '~/components/dashboard/DashboardPageStats.vue';
 
 definePageMeta({
     middleware: 'auth'

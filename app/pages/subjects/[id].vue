@@ -1,9 +1,9 @@
 <script setup>
-import DashboardPageSidebar from '~/components/DashboardPageSidebar.vue';
-import DashboardPageHeader from '~/components/DashboardPageHeader.vue';
-import CreateMaterialPopup from '~/components/CreateMaterialPopup.vue';
-import NoteInsidePopup from '~/components/NoteInsidePopup.vue';
-import EditNotePopup from '~/components/EditNotePopup.vue';
+import DashboardPageSidebar from '~/components/dashboard/DashboardPageSidebar.vue';
+import DashboardPageHeader from '~/components/dashboard/DashboardPageHeader.vue';
+import CreateMaterialPopup from '~/components/notes/CreateMaterialPopup.vue';
+import NoteInsidePopup from '~/components/notes/NoteInsidePopup.vue';
+import EditNotePopup from '~/components/notes/EditNotePopup.vue';
 
 definePageMeta({
     middleware: 'auth'
@@ -12,8 +12,20 @@ definePageMeta({
 const route = useRoute();
 const subjectId = Number(route.params.id);
 
-const subjectName = 'Matematika';
+const subjectName = ref('');
 const show = ref(false);
+
+
+async function loadSubject() {
+    try {
+        const response = await $fetch(`/api/subjects/${subjectId}`);
+        subjectName.value = response.subject.name;
+    }
+    catch(error) {
+        alert(error.data?.statusMessage || 'Nepodařilo se načíst předmět.');
+    }
+}
+
 
 function onNoteSaved(note) {
     notes.value.unshift(note);
@@ -44,6 +56,7 @@ async function loadNotes() {
 
 onMounted(() => {
     loadNotes();
+    loadSubject();
 });
 
 function getPreview(content) {

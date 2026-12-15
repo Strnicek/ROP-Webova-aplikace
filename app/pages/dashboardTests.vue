@@ -1,6 +1,6 @@
 <script setup>
-import DashboardPageSidebar from '~/components/DashboardPageSidebar.vue';
-import DashboardPageHeader from '~/components/DashboardPageHeader.vue';
+import DashboardPageSidebar from '~/components/dashboard/DashboardPageSidebar.vue';
+import DashboardPageHeader from '~/components/dashboard/DashboardPageHeader.vue';
 
 definePageMeta({
     middleware: 'auth'

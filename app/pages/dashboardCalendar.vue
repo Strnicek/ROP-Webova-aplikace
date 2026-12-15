@@ -1,7 +1,7 @@
 <script setup>
-import DashboardPageSidebar from '~/components/DashboardPageSidebar.vue';
-import DashboardPageHeader from '~/components/DashboardPageHeader.vue';
-import DashboardPageCalendar from '~/components/DashboardPageCalendar.vue';
+import DashboardPageSidebar from '~/components/dashboard/DashboardPageSidebar.vue';
+import DashboardPageHeader from '~/components/dashboard/DashboardPageHeader.vue';
+import DashboardPageCalendar from '~/components/dashboard/DashboardPageCalendar.vue';
 
 definePageMeta({
     middleware: 'auth'
