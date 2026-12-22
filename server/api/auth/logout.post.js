@@ -4,7 +4,7 @@ import { db } from '../../../prisma/db';
 export default defineEventHandler(async (event) => {
 
     try {
-         const token = getCookie(event, 'auth_token');
+        const token = getCookie(event, 'auth_token');
 
         if(token) {
             const tokenHash = createHash('sha256')

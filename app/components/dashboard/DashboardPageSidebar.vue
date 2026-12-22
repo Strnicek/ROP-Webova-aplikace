@@ -22,10 +22,31 @@ async function logout() {
 
 }
 
+const sidebarForMobile = ref(false);
+
+function showMobileSidebar() {
+    sidebarForMobile.value = !sidebarForMobile.value;
+}
+
+function closeMobileSidebar() {
+    sidebarForMobile.value = false;
+}
+
 </script>
 
 <template>
-    <aside class="sidebar">
+    <button type="button" class="mobile-sidebar" @click="showMobileSidebar">
+        ☰
+    </button>
+
+    <div v-if="sidebarForMobile" class="mobile-sidebar-bg" @click="closeMobileSidebar">
+
+    </div>
+    <aside class="sidebar" :class="{'sidebar-open': sidebarForMobile}">
+
+        <button type="button" class="mobile-sidebar-close" @click="closeMobileSidebar">
+            ✕
+        </button>
 
     <div class="sidebar-profile">
 
@@ -41,7 +62,7 @@ async function logout() {
 
     </div>
 
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" @click="closeMobileSidebar">
 
         <NuxtLink to="/dashboard" class="sidebar-link">
             <svg width="34" height="34" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -86,7 +107,7 @@ async function logout() {
 
     <div class="sidebar-bottom">
 
-        <a @click="showSettings = true" class="sidebar-link">
+        <a @click="showSettings = true; closeMobileSidebar()" class="sidebar-link">
             <svg width="34" height="34" viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M20.8125 49.5L19.9125 42.3C19.425 42.1125 18.9656 41.8875 18.5343 41.625C18.1031 41.3625 17.6812 41.0812 17.2687 40.7812L10.575 43.5938L4.38745 32.9062L10.1812 28.5187C10.1437 28.2562 10.125 28.0031 10.125 27.7594V26.2406C10.125 25.9969 10.1437 25.7437 10.1812 25.4812L4.38745 21.0938L10.575 10.4062L17.2687 13.2188C17.6812 12.9187 18.1125 12.6375 18.5625 12.375C19.0125 12.1125 19.4625 11.8875 19.9125 11.7L20.8125 4.5H33.1875L34.0875 11.7C34.575 11.8875 35.0343 12.1125 35.4656 12.375C35.8968 12.6375 36.3187 12.9187 36.7312 13.2188L43.425 10.4062L49.6125 21.0938L43.8187 25.4812C43.8562 25.7437 43.875 25.9969 43.875 26.2406V27.7594C43.875 28.0031 43.8375 28.2562 43.7625 28.5187L49.5562 32.9062L43.3687 43.5938L36.7312 40.7812C36.3187 41.0812 35.8875 41.3625 35.4375 41.625C34.9875 41.8875 34.5375 42.1125 34.0875 42.3L33.1875 49.5H20.8125ZM24.75 45H29.1937L29.9812 39.0375C31.1437 38.7375 32.2218 38.2969 33.2156 37.7156C34.2093 37.1344 35.1187 36.4312 35.9437 35.6062L41.5125 37.9125L43.7062 34.0875L38.8687 30.4312C39.0562 29.9062 39.1875 29.3531 39.2625 28.7719C39.3375 28.1906 39.375 27.6 39.375 27C39.375 26.4 39.3375 25.8094 39.2625 25.2281C39.1875 24.6469 39.0562 24.0938 38.8687 23.5688L43.7062 19.9125L41.5125 16.0875L35.9437 18.45C35.1187 17.5875 34.2093 16.8656 33.2156 16.2844C32.2218 15.7031 31.1437 15.2625 29.9812 14.9625L29.25 9H24.8062L24.0187 14.9625C22.8562 15.2625 21.7781 15.7031 20.7843 16.2844C19.7906 16.8656 18.8812 17.5687 18.0562 18.3937L12.4875 16.0875L10.2937 19.9125L15.1312 23.5125C14.9437 24.075 14.8125 24.6375 14.7375 25.2C14.6625 25.7625 14.625 26.3625 14.625 27C14.625 27.6 14.6625 28.1812 14.7375 28.7437C14.8125 29.3062 14.9437 29.8687 15.1312 30.4312L10.2937 34.0875L12.4875 37.9125L18.0562 35.55C18.8812 36.4125 19.7906 37.1344 20.7843 37.7156C21.7781 38.2969 22.8562 38.7375 24.0187 39.0375L24.75 45ZM27.1125 34.875C29.2875 34.875 31.1437 34.1062 32.6812 32.5687C34.2187 31.0312 34.9875 29.175 34.9875 27C34.9875 24.825 34.2187 22.9688 32.6812 21.4312C31.1437 19.8937 29.2875 19.125 27.1125 19.125C24.9 19.125 23.0343 19.8937 21.5156 21.4312C19.9968 22.9688 19.2375 24.825 19.2375 27C19.2375 29.175 19.9968 31.0312 21.5156 32.5687C23.0343 34.1062 24.9 34.875 27.1125 34.875Z" fill="#E3E3E3"/>
             </svg>
@@ -110,3 +131,140 @@ async function logout() {
     @close="showSettings = false"
 />
 </template>
+
+<style scoped>
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 250px;
+    min-width: 250px;
+    border-radius: 0px 25px 25px 0px;
+    background-color: var(--background-2);
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 70px 10px 25px 25px;
+    border-bottom: 2px solid var(--button-bg);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    margin-top: 40px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    padding: 10px 15px;
+    color: var(--white-text);
+    text-decoration: none;
+    padding-left: 25px;
+}
+
+.sidebar-link:hover {
+    background-color: var(--line-color);
+}
+
+.sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: auto;
+    padding-bottom: 40px;
+}
+
+.sidebar-nav-headline {
+    font-size: 20px;
+    color: var(--white-text);
+}
+
+.logout-headline {
+    font-size: 20px;
+    color: #FF8E8E;
+}
+
+.sidebar-link2 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 15px;
+    color: var(--white-text);
+    text-decoration: none;
+    padding-left: 25px;
+    transition: 0.5s all ease;
+}
+
+.sidebar-link2:hover {
+    transform: scale(1.10);
+}
+.mobile-sidebar,
+.mobile-sidebar-close {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        max-width: 85vw;
+        height: 100dvh;
+        transform: translateX(-100%);
+        transition: 0.3 all ease;
+        z-index: 1001;
+        overflow-y: auto;
+    }
+    .sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+    .mobile-sidebar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        width: 44px;
+        height: 44px;
+        background: #17152E;
+        color: var(--white-text);
+        border: none;
+        border-radius: 8px;
+        font-size: 25px;
+        cursor: pointer;
+        z-index: 999;
+    }
+    .mobile-sidebar-close {
+        display: block;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: transparent;
+        border: none;
+        color: var(--white-text);
+        font-size: 25px;
+        cursor: pointer;
+        z-index: 2;
+    }
+    .mobile-sidebar-bg {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.6);
+        z-index: 1000;
+    }
+}
+
+</style>

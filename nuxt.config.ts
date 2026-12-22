@@ -30,8 +30,6 @@ export default defineNuxtConfig({
     '~/assets/css/style2.css',
     '~/assets/css/style3.css',
   ]
-
-  
 })
 
 

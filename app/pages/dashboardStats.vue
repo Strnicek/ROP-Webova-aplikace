@@ -19,3 +19,25 @@ definePageMeta({
     </div>
 
 </template>
+
+<style scoped>
+.dashboard-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    padding: 80px 45px 30px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 1100px) {
+
+    .dashboard-content {
+        padding: 75px 25px 30px;
+    }
+}
+@media (max-width: 768px) {
+    .dashboard-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+</style>

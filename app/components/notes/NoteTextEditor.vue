@@ -100,3 +100,91 @@ onBeforeUnmount(() => {
 
     </div>
 </template>
+
+<style scoped>
+.note-text-editor {
+    border: 1px solid #353052;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    border-bottom: 1px solid #353052;
+    background-color: #211e3b;
+}
+
+.editor-toolbar button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 8px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.editor-toolbar button:hover,
+.editor-toolbar button.active {
+    background-color: #432663;
+}
+
+:deep(.tiptap) {
+    padding: 15px;
+    min-height: 150px;
+    max-height: 150px;
+    overflow-y: auto;
+    outline: none;
+    color: white;
+    line-height: 1.6;
+}
+
+:deep(.tiptap h2) {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+:deep(.tiptap p) {
+    margin: 8px 0;
+}
+
+:deep(.tiptap ul),
+:deep(.tiptap ol) {
+    padding-left: 25px;
+}
+
+.editor-fullscreen-btn {
+    margin-left: auto;
+}
+
+.note-text-editor.editor-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background-2);
+    border: none;
+    border-radius: 0;
+}
+
+:deep(.note-text-editor.editor-fullscreen .tiptap) {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    padding: 30px;
+}
+
+:deep(.note-text-editor.editor-fullscreen > div:last-child) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+</style>

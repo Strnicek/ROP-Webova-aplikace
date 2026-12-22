@@ -92,3 +92,122 @@ function selectDay(day) {
         </div>
     </section>
 </template>
+
+<style scoped>
+.calendar {
+    width: 100%;
+    max-width: 1250px;
+    margin: 100px auto 0;
+    color: var(--white-text);
+}
+
+.calendar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.calendar-nav h3 {
+    color: var(--white-text);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.calendar-nav button {
+    background: none;
+    border: none;
+    color: var(--button-bg);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.calendar-add-btn {
+    background-color: var(--button-bg);
+    color: var(--white-text);
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-week {
+    text-align: center;
+    font-size: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-color);
+}
+
+.calendar-cell {
+    height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    border-right: 1px solid var(--line-color);
+}
+
+.calendar-cell:nth-child(7n) {
+    border-right: none;
+}
+
+.calendar-day {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    color: var(--white-text);
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.calendar-day:hover {
+    background-color: var(--button-bg);
+}
+
+.calendar-day.selected-day {
+    background-color: #432663;
+}
+
+@media (max-width: 650px) {
+    .calendar {
+        margin-top: 20px;
+    }
+
+    .calendar-top {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .calendar-nav {
+        gap: 15px;
+    }
+
+    .calendar-cell {
+        height: 65px;
+        padding-top: 10px;
+    }
+
+    .calendar-day {
+        width: 35px;
+        height: 35px;
+        font-size: 15px;
+    }
+
+    .calendar-week {
+        font-size: 14px;
+    }
+}
+</style>

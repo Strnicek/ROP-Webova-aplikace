@@ -13,9 +13,17 @@ export default defineEventHandler(async (event) => {
     }
 
     const body = await readBody(event);
+  
+    if(typeof body?.name !== 'string') {
+        throw createError({
+            statusCode: 400,
+            statusMessage: 'Zadejte platný název předmětu.'
+        });
+    }
+
     const name = body?.name?.trim();
 
-    if(typeof name !== 'string' || !name) {
+    if(!name) {
         throw createError({
             statusCode: 400,
             statusMessage: 'Zadejte název předmětu.'

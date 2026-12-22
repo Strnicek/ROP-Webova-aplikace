@@ -173,3 +173,149 @@ async function updateSubjectName(data) {
     />
     
 </template>
+
+<style scoped>
+.dashboard-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    padding: 80px 45px 30px;
+    box-sizing: border-box;
+}
+
+.dashboard-empty {
+    min-height: calc(100vh - 170px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard-subjects {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.subjects-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 35px;
+}
+
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.subject-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--background-2);
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 170px;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: 0.5s all ease;
+}
+
+.subject-card:hover {
+    border: 2px solid var(--line-color);
+    transform: scale(1.05);
+}
+
+.subject-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.subject-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--line-color);
+    color: var(--white-text);
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 5px;
+    background: none;
+    transition: 0.5s all ease;
+}
+
+.subject-action-btn:hover {
+    background-color: var(--line-color);
+}
+
+.subject-card p {
+    color: var(--white-text);
+}
+
+.subject-btn {
+    padding: 12px 18px;
+    background-color: var(--button-bg);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.5s all ease;
+}
+
+.subject-btn:hover {
+    background-color: var(--white-text);
+    color: var(--button-bg);
+}
+
+
+@media (max-width: 1100px) {
+    .dashboard-content {
+        padding: 70px 25px 30px;
+    }
+    .subjects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-content {
+        margin-left: 0;
+        width: 100%;
+        min-width: 0;
+        padding: 85px 20px 30px;
+    }
+    .dashboard-subjects {
+        margin-top: 20px;
+    }
+    .subjects-top {
+        justify-content: start;
+        margin-bottom: 25px;
+    }
+    .subjects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+    .subject-card {
+        min-height: 150px;
+        padding: 15px;
+    }
+    .subject-actions {
+        gap: 5px;
+    }
+    .subject-action-btn {
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .dashboard-content {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>

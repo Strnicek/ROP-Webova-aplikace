@@ -226,3 +226,213 @@ async function deleteNote(note) {
     @save="updateNote"
     />
 </template>
+
+<style scoped>
+.dashboard-content {
+    margin-left: 250px;
+    min-height: 100vh;
+    padding: 80px 45px 30px;
+    box-sizing: border-box;
+}
+
+.dashboard-empty {
+    min-height: calc(100vh - 170px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard-notes {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.notes-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 30px;
+}
+
+.notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.notes-card {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 0.9fr) minmax(260px, 1fr) 150px;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    border: 1px solid var(--line-color);
+    border-radius: 15px;
+    min-height: 100px;
+    transition: 0.5s all ease;
+    cursor: pointer;
+}
+
+.notes-card:hover {
+    transform: scale(1.01);
+}
+
+.note-icon {
+    font-size: 35px;
+}
+
+.note-info h3 {
+    color: var(--white-text);
+    font-size: 22px;
+    font-weight: 350;
+    margin: 0 0 10px;
+}
+
+.note-info p {
+    color: var(--small-text);
+    font-size: 13px;
+    margin: 0;
+}
+
+.note-meta {
+    border-left: 2px solid var(--line-color);
+    padding-left: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    color: var(--white-text);
+}
+
+.note-date {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--white-text);
+    font-size: 15px;
+}
+
+.note-subject {
+    width: max-content;
+    max-width: 100%;
+    background-color: var(--line-color);
+    color: var(--white-text);
+    text-align: center;
+    border-radius: 8px;
+    padding: 5px 20px;
+}
+
+.note-icons {
+    display: flex;
+    justify-content: flex-end;
+    align-self: start;
+    gap: 15px;
+}
+
+.note-icons button {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: 2px solid var(--line-color);
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.5s all ease;
+}
+
+.note-icons button:hover {
+    background-color: var(--line-color);
+}
+
+.subject-btn {
+    padding: 12px 18px;
+    background-color: var(--button-bg);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.5s all ease;
+}
+
+.subject-btn:hover {
+    background-color: var(--white-text);
+    color: var(--button-bg);
+}
+
+@media (max-width: 1100px) {
+
+    .dashboard-content {
+        padding: 75px 25px 30px;
+    }
+    .notes-card {
+        grid-template-columns: 45px minmax(0, 1fr) auto;
+        gap: 15px;
+        padding: 20px;
+    }
+    .note-meta {
+        grid-column: 2;
+        border-left: none;
+        padding-left: 0;
+        gap: 10px;
+    }
+    .note-icons {
+        grid-column: 3;
+        grid-row: 1 / 3;
+    }
+}
+@media (max-width: 768px) {
+    .dashboard-content {
+        margin-left: 0;
+        width: 100%;
+    }
+    .notes-top {
+        justify-content: start;
+    }
+    .notes-card {
+        grid-template-columns: 45px minmax(0, 1fr);
+        gap: 10px;
+        padding: 15px;
+        min-width: 0;
+    }
+    .note-icon {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .note-icon svg {
+        width: 40px;
+        height: auto;
+    }
+    .note-info {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+    }
+    .note-info p {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+    .note-info h3 {
+        font-size: 17px;
+    }
+    .note-meta {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        border-left: none;
+        border-top: 1px solid var(--line-color);
+        padding: 12px 0 0;
+        margin-top: 15px;
+        gap: 20px;
+    }
+    .note-icons {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        justify-content: flex-end;
+        align-self: center;
+        gap: 10px;
+    }
+}
+</style>

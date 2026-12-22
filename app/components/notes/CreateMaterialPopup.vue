@@ -105,3 +105,151 @@ async function saveNote() {
         </div>
     </article>
 </template>
+
+<style scoped>
+.noteAdd-window {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 1000;
+}
+
+.noteAdd-inside {
+    width: 450px;
+    max-width: 100%;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 30px;
+    background-color: var(--background-2);
+    box-sizing: border-box;
+    border-radius: 15px;
+}
+
+.note-title {
+    color: var(--white-text);
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.note-subtitle {
+    color: var(--white-text);
+    font-size: 12px;
+}
+
+.title-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.note-mode-btns {
+    display: flex;
+    margin-top: 20px;
+    padding: 5px;
+    border: 2px solid var(--line-color);
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.note-mode-btns button {
+    flex: 1;
+    padding: 12px 8px;
+    background: transparent;
+    border-radius: 15px;
+    border: none;
+    color: var(--white-text);
+    cursor: pointer;
+}
+
+.note-mode-btns button.active {
+    background-color: var(--line-color);
+}
+
+.noteAdd-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--white-text);
+}
+
+.note-input {
+    background-color: var(--line-color);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--white-text);
+    padding: 12px;
+    border-radius: 15px;
+    outline: none;
+    font-size: 16px;
+}
+
+.input-photo {
+    min-height: 170px;
+    border: 2px dashed var(--line-color);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.input-photo label {
+    color: var(--white-text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.input-photo input {
+    display: none;
+}
+
+.noteAdd-btns {
+    display: flex;
+    gap: 40px;
+    margin-top: 10px;
+}
+
+.note-submit-btn {
+    flex: 1;
+    color: var(--white-text);
+    background-color: var(--button-bg);
+    border: none;
+    border-radius: 15px;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: 0.5s all ease;
+}
+
+.note-submit-btn:hover {
+    background-color: var(--white-text);
+    color: var(--button-bg);
+}
+
+.note-cancel-btn {
+    flex: 1;
+    color: var(--white-text);
+    background: var(--line-color);
+    border: none;
+    border-radius: 15px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: 0.5s all ease;
+}
+
+.note-cancel-btn:hover {
+    background-color: var(--white-text);
+    color: var(--line-color);
+}
+</style>
